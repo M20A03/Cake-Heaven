@@ -469,3 +469,13 @@
     }
   }
 }
+
+/* Patisserie editorial motion: photo mask, depth and tactile product cards. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title { animation: cake-title-enter .85s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-cake-image { animation: cake-photo-enter 1s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes cake-title-enter { from { opacity:0; translate:0 18px; } to { opacity:1; translate:0 0; } }
+  @keyframes cake-photo-enter { from { clip-path: inset(10% 12% 10% 12% round 24px); scale:1.06; } to { clip-path: inset(0 round 0); scale:1; } }
+  @media (hover:hover) and (pointer:fine) { .featured-img-wrap { overflow:hidden; } .featured-img-wrap img { transition:scale .65s cubic-bezier(.2,.7,.2,1); } .featured-card:hover .featured-img-wrap img { scale:1.07; } .featured-card { transition:translate .3s, box-shadow .3s; } .featured-card:hover { translate:0 -5px; } }
+}
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion:no-preference) { .section-header h2 { animation:cake-title-enter linear both; animation-timeline:view(); animation-range:entry 0% entry 85%; } } }
