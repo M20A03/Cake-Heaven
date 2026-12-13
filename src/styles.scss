@@ -198,3 +198,14 @@ button, .btn {
   0%, 100% { opacity: 0.8; }
   50% { opacity: 1; box-shadow: var(--shadow-glow); }
 }
+
+/* Mobile performance and accessibility refinements */
+@media (pointer: coarse) {
+  .btn-primary, .btn-outline { min-height: 44px; }
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: max(16px, 1em); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-in { animation: none; opacity: 1; transform: none; }
+  .card, .btn-primary, .btn-outline { transition: none; }
+}
