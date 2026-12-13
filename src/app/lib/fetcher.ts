@@ -86,10 +86,12 @@ export async function resilientFetch<T = any>(
     headers.set('X-Idempotency-Key', generateIdempotencyKey());
   }
 
+  const method = (fetchInit.method || 'GET').toUpperCase();
+  const retryLimit = ['GET', 'HEAD', 'OPTIONS'].includes(method) || idempotent || Boolean(idempotencyKey) ? maxRetries : 0;
   let attempt = 0;
   let lastError: any = null;
 
-  while (attempt <= maxRetries) {
+  while (attempt <= retryLimit) {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -117,22 +119,16 @@ export async function resilientFetch<T = any>(
 
       // If client error (4xx) except 429 rate limit, do not retry
       if (response.status >= 400 && response.status < 500 && response.status !== 429) {
-        let errBody: any;
-        try {
-          errBody = await response.json();
-        } catch {
-          errBody = await response.text();
-        }
+        const raw = await response.text();
+        let errBody: any = raw;
+        try { errBody = JSON.parse(raw); } catch { /* Keep text response. */ }
         throw new FetcherError(response.status, response.statusText, url, errBody);
       }
 
       // Server error (5xx) or Rate Limit (429) -> eligible for retry
-      let errorBody: any;
-      try {
-        errorBody = await response.json();
-      } catch {
-        errorBody = await response.text();
-      }
+      const raw = await response.text();
+      let errorBody: any = raw;
+      try { errorBody = JSON.parse(raw); } catch { /* Keep text response. */ }
       lastError = new FetcherError(response.status, response.statusText, url, errorBody);
     } catch (err: any) {
       clearTimeout(timeoutId);
@@ -147,9 +143,9 @@ export async function resilientFetch<T = any>(
     }
 
     attempt++;
-    if (attempt <= maxRetries) {
+    if (attempt <= retryLimit) {
       const backoffTime = calculateJitterBackoff(attempt - 1, initialDelayMs, backoffFactor);
-      console.warn(`[Fetcher] Request to ${url} failed (attempt ${attempt}/${maxRetries}). Retrying in ${Math.round(backoffTime)}ms...`);
+      console.warn(`[Fetcher] Request to ${url} failed (attempt ${attempt}/${retryLimit}). Retrying in ${Math.round(backoffTime)}ms...`);
       await sleep(backoffTime);
     }
   }
