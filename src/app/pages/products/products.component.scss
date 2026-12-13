@@ -385,3 +385,12 @@
     margin-bottom: var(--space-6);
   }
 }
+/* Collection page: editorial heading and photograph-first product cards. */
+.page-header .page-title{font-family:var(--font-family-serif,Georgia,serif);font-size:clamp(2.4rem,5vw,4.8rem);line-height:1.04;font-weight:400;letter-spacing:-.045em}
+.page-header .page-subtitle{line-height:1.75;max-width:55ch}
+.controls-toolbar{border-radius:6px;box-shadow:none}
+.product-card{border-radius:8px;box-shadow:none;transition:transform .3s cubic-bezier(.2,.75,.25,1),border-color .25s,box-shadow .25s}
+.product-card .card-image-wrap{height:auto;aspect-ratio:4/3}
+.product-card .card-image-wrap .product-image{display:block;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.product-card,.product-card .product-image{transition:none!important;transform:none!important}}
+@media(hover:none){.product-card:hover{transform:none;box-shadow:none}}
