@@ -479,3 +479,15 @@
   @media (hover:hover) and (pointer:fine) { .featured-img-wrap { overflow:hidden; } .featured-img-wrap img { transition:scale .65s cubic-bezier(.2,.7,.2,1); } .featured-card:hover .featured-img-wrap img { scale:1.07; } .featured-card { transition:translate .3s, box-shadow .3s; } .featured-card:hover { translate:0 -5px; } }
 }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion:no-preference) { .section-header h2 { animation:cake-title-enter linear both; animation-timeline:view(); animation-range:entry 0% entry 85%; } } }
+
+/* French patisserie editorial: warm paper, generous photography and refined serif. */
+.hero-section{background:var(--bg-app);padding-block:clamp(42px,8vw,108px)}
+.hero-content .hero-title{font-family:var(--font-family-serif,Georgia,serif);font-size:clamp(2.65rem,5.4vw,5.3rem);line-height:1.03;font-weight:400;letter-spacing:-.045em;text-wrap:balance}
+.hero-content .hero-subtitle{max-width:48ch;line-height:1.75}
+.hero-content .hero-badge{border:0;background:transparent;padding-inline:0;border-radius:0;letter-spacing:.14em}
+.hero-content .hero-actions .hero-btn{border-radius:4px;min-height:48px}
+.hero-visual .visual-card{border-radius:8px;box-shadow:none}
+.featured-card,.pillar-card,.testimonial-card{border-radius:6px;box-shadow:none}
+.section-header h2{font-family:var(--font-family-serif,Georgia,serif);font-size:clamp(2rem,4vw,3.7rem);font-weight:400;letter-spacing:-.04em;line-height:1.1}
+.featured-img-wrap{border-radius:4px}
+@media(max-width:920px){.hero-content .hero-subtitle{margin-inline:auto}}
